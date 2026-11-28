@@ -1,11 +1,12 @@
 class Attacke:
     
-    def __init(self, name, schaden, element):
+    def __init__(self, name, schaden, element):
         self.__name = name
         self.__schaden = schaden
         self.__element = element
         
-    def ausfuehren(angreifer, ziel):
-        pass
+    def ausfuehren(self, ziel):
+        if ziel.schaden_erhalten(self.__schaden):
+            return True
         
     

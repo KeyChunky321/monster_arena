@@ -1,9 +1,9 @@
 class Item:
     
-    def __init(self, name, beschreibung, heilwert):
+    def __init__(self, name, beschreibung, heilwert):
         self.__name = name
         self.__beschreibung = beschreibung
         self.__heilwert = heilwert
         
-    def anwenden(monster):
-        pass
+    def anwenden(self, monster):
+        monster.heilen(self.__heilwert)

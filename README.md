@@ -1,0 +1,1 @@
+Dies ist ein Informatik-Schulprojekt, das mithilfe vom Spiel "Pokemon" OOP anschaulich vermitteln soll.
