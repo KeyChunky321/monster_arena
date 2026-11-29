@@ -1,4 +1,4 @@
-from monster import Monster
+from src.monster import Monster
 class Item:
     
     def __init__(self, name, beschreibung, heilwert):

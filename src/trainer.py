@@ -1,5 +1,5 @@
-from monster import Monster
-from item import Item
+from src.monster import Monster
+from src.item import Item
 class Trainer:
     
     def __init__(self, name):

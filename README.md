@@ -1,1 +1,2 @@
 Dies ist ein Informatik-Schulprojekt, das mithilfe vom Spiel "Pokemon" OOP anschaulich vermitteln soll.
+Mit dem Commit: d807d9412f8df29b01b1d437ceec830d6c35269f (license change) waren alle Aufgaben bearbeitet. Alle nachfolgenden Commits sind Extraaufgaben. Alle Dateien wurden ohne KI geschrieben.

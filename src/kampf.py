@@ -1,5 +1,5 @@
-from trainer import Trainer 
-from monster import Monster
+from src.trainer import Trainer 
+from src.monster import Monster
 
 class Kampf:
     def __init__(self, trainer1: Trainer, trainer2: Trainer):

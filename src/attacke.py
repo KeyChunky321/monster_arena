@@ -1,4 +1,3 @@
-from monster import Monster
 
 class Attacke:
     
@@ -7,7 +6,7 @@ class Attacke:
         self.__schaden = schaden
         self.__element = element
         
-    def ausfuehren(self, ziel: Monster):
+    def ausfuehren(self, ziel: "src.monster.Monster"):
         if ziel.schaden_erhalten(self.__schaden):
             return True
         
