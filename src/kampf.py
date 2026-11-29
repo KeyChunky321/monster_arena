@@ -1,6 +1,8 @@
+from trainer import Trainer 
+from monster import Monster
 
 class Kampf:
-    def __init__(self, trainer1, trainer2):
+    def __init__(self, trainer1: Trainer, trainer2: Trainer):
         self.__trainer1 = trainer1
         self.__trainer2 = trainer2
         self.__monster1 = None
@@ -33,7 +35,7 @@ class Kampf:
         else:
             self.__beendet = self.gewinner_ermitteln()
 
-    def monster_wechseln(self, trainer, monster):
+    def monster_wechseln(self, trainer: Trainer, monster: Monster):
         if trainer == self.__trainer1:
             self.__monster1 = monster
         elif trainer == self.__trainer2:

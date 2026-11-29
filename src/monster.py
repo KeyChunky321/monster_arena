@@ -1,3 +1,5 @@
+from __future__ import annotations # Source: https://stackoverflow.com/questions/55320236/does-python-evaluate-type-hinting-of-a-forward-reference
+from attacke import Attacke
 class Monster:
     
     def __init__(self, name, element, level, max_lp):
@@ -8,7 +10,7 @@ class Monster:
         self.__aktuelle_lp = max_lp
         self.__attacken = []
     
-    def angreifen(self, attacke, ziel): 
+    def angreifen(self, attacke: Attacke, ziel: Monster): 
         if self.ist_kampffaehig:
             attacke.ausführen(self.__name, ziel)
         

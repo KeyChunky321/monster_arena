@@ -1,3 +1,4 @@
+from monster import Monster
 class Item:
     
     def __init__(self, name, beschreibung, heilwert):
@@ -5,5 +6,5 @@ class Item:
         self.__beschreibung = beschreibung
         self.__heilwert = heilwert
         
-    def anwenden(self, monster):
+    def anwenden(self, monster: Monster):
         monster.heilen(self.__heilwert)
