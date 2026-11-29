@@ -20,7 +20,7 @@ class Button_Inventar:
 
 
 class Inventar:
-    def __init__(self, trainer: Trainer, kampf = Kampf surface = pygame.surface):
+    def __init__(self, trainer: Trainer, kampf = Kampf, surface = pygame.surface):
         self.items = trainer.inventar
         self.kampf = kampf
     def show(self):
