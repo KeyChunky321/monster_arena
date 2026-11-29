@@ -3,10 +3,10 @@ from src.monster import Monster
 
 class Kampf:
     def __init__(self, trainer1: Trainer, trainer2: Trainer):
-        self.__trainer1 = trainer1
-        self.__trainer2 = trainer2
-        self.__monster1 = None
-        self.__monster2 = None
+        self.trainer1 = trainer1
+        self.trainer2 = trainer2
+        self.monster1 = None
+        self.monster2 = None
         self.__beendet = False
         
     def kampf_starten(self):
@@ -20,8 +20,9 @@ class Kampf:
 
 
     def runde_spielen(self, runde):
+        print(f"Gewinner: {self.__beendet}" if not False else f"Runde {runde}")
+
         if not self.gewinner_ermitteln:
-            print(f"Gewinner: {self.__beendet}" if not False else f"Runde {runde}")
             try: 
                 attacke1 = self.__monster1.attacken_anzeigen[runde]
                 attacke2 = self.__monster2.attacken_anzeigen[runde]
