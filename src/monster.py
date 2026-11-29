@@ -4,6 +4,8 @@ import requests
 from dotenv import load_dotenv
 import base64
 from rembg import remove
+from PIL import Image
+import io
 
 class Monster:
     
@@ -49,5 +51,12 @@ class Monster:
 
             with open(f"image/{self.__name}.png", "wb") as o:
                 o.write(output)
+
+            img = Image.open(f"image/{self.__name}.png")
+            w, h = img.size
+            new_w = 200
+            new_h = int(h * (new_w / w))
+            out = img.resize((new_w, new_h))
+            out.save(f"image/{self.__name}.png", "PNG")
             return f"image/{self.__name}.png"
 
