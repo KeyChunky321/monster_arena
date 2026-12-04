@@ -1,4 +1,5 @@
 from __future__ import annotations # Source: https://stackoverflow.com/questions/55320236/does-python-evaluate-type-hinting-of-a-forward-reference Alle type hints werden zu strings, wodurch man nun in der eigenen Klasse die Klasse als type hint angeben kann.
+from src.attacke import Attacke
 import os
 import requests
 from dotenv import load_dotenv
@@ -15,10 +16,12 @@ class Monster:
         self.max_lp = max_lp
         self.aktuelle_lp = max_lp
         self.__attacken = []
-    
-    def angreifen(self, attacke: "src.attacke.Attacke", ziel: Monster): 
-        if self.ist_kampffaehig:
-            attacke.ausführen(self.__name, ziel)
+    def __str__(self):
+        return self.__name
+    def angreifen(self, attacke: Attacke, ziel: Monster): 
+        if self.ist_kampffaehig():
+            attacke.ausfuehren(ziel)
+
         
     def schaden_erhalten(self,schaden): 
         self.aktuelle_lp = self.aktuelle_lp - schaden
@@ -26,11 +29,18 @@ class Monster:
     
     def heilen(self,wert): 
         self.aktuelle_lp += wert
+        if self.aktuelle_lp > self.max_lp:
+            self.aktuelle_lp = self.max_lp
     
     def ist_kampffaehig(self):
-        if self.aktuelle_lp <= self.max_lp and self.aktuelle_lp < 0:
+        if not self.aktuelle_lp <= 0:
             return True 
-    
+        else:
+            return False
+
+    def attacken_hinzufügen(self, attacke: Attacke):
+        if len(self.__attacken) <= 3:
+            self.__attacken.append(attacke)
     def attacken_anzeigen(self): 
         return self.__attacken
 

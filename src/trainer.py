@@ -10,12 +10,16 @@ from PIL import Image
 class Trainer:
     
     def __init__(self, name):
-        self.__name = name
+        self.__name = name.lower()
         self.team = []
-        self.inventar = []
-    
+        self.inventar = [] 
+    def __str__(self):
+        return self.__name
     def monster_hinzufuegen(self, monster: Monster):
-        self.team.append(monster)
+        if len(self.team) <= 5:
+            if not monster in self.team:
+                self.team.append(monster)
+            
     
     def monster_entfernen(self, monster: Monster):
         self.team.remove(monster)
