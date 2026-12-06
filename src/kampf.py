@@ -8,24 +8,22 @@ class Kampf:
         self.trainer2 = trainer2
         self.monster1 = None
         self.monster2 = None
-        self.__beendet = False
+        self.beendet = True
+        self.runde = 1
         
     def kampf_starten(self):
+        self.beendet = False
+        self.runde = 1
         print("------- Der Kampf beginnt -------")
         print(f"Trainer {self.trainer1} mit {self.monster1}")
         print(f"Trainer {self.trainer2} mit {self.monster2}")
         time.sleep(5)
-        runde = 0
-        while not self.__beendet:
-            runde += 1
-            self.runde_spielen(runde)
-            self.__beendet = self.gewinner_ermitteln()
 
 
 
     def runde_spielen(self, runde):
         
-        print(f"Gewinner: {self.__beendet}" if not self.__beendet == False else f"Runde {runde + 1}")
+        print(f"Gewinner: {self.beendet}" if not self.beendet == False else f"Runde {runde + 1}")
 
         if not self.gewinner_ermitteln():
             print(self.monster1.aktuelle_lp)
@@ -39,6 +37,7 @@ class Kampf:
             self.monster2.angreifen(attacke2, self.monster1)
             print(f"{self.monster2} greift mit {attacke2} an.")
             time.sleep(1)
+        self.runde +=1
 
     def monster_wechseln(self, trainer: Trainer, monster: Monster):
         if trainer == self.trainer1:
