@@ -1,4 +1,5 @@
 import pygame
+import pygame_widgets
 from pygame_widgets.button import Button
 from src.trainer import Trainer
 from src.kampf import Kampf
@@ -32,42 +33,76 @@ class Inventar:
         self.items = trainer.inventar
         self.kampf = kampf
         self.surface = surface
+        self.buttons = []
     def show(self):
+        self.offen = True
         self.surface.fill((255,255,255))
         self.surface.blit(pygame.image.load(background), (0,0))
         for i, item in enumerate(self.items):
             path = item.create_image()
             img = pygame.image.load(path)
             self.surface.blit(img, ((30+ (i % 3) * 200), (30 + (i//3)*300)))
-            button = Button(self.surface, (30+ (i % 3) * 200), (200 + (i//3)*300), 200, 30, text = "Select?", inactiveColour = (211, 211, 211), hoverColour = (150, 150, 150), onClick = lambda item = item: item.anwenden(self.kampf.monster1))
+            button = Button(self.surface, (30+ (i % 3) * 200), (200 + (i//3)*300), 200, 30, text = "Select?", inactiveColour = (211, 211, 211), hoverColour = (150, 150, 150), onClick = lambda item = item: (item.anwenden(self.kampf.monster1), setattr(self, "offen", False)))
+            self.buttons.append(button)
+        while self.offen:
+            events = pygame.event.get()
+            pygame_widgets.update(events)
+            pygame.display.update()
+            if any(event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE for event in events):
+                break
 
 class Button_Inventar:
-    def __init__(self, inventar: Inventar, surface = pygame.Surface):
+    def __init__(self, inventar: Inventar, positionx, positiony, surface = pygame.Surface):
         self.surface = surface
-        self.Button = Button(self.surface, 100, 700, 50, 80, text = "Inventory", inactiveColour = (211, 211, 211), hoverColour = (150, 150, 150), onClick = lambda: inventar.show())
+        self.positionx = positionx
+        self.positiony = positiony
+        self.inventar = inventar
+        self.button = Button(self.surface, self.positionx, self.positiony, 50, 80, text = "Inventory", inactiveColour = (211, 211, 211), hoverColour = (150, 150, 150), onClick = self.oeffne_inventar)
+    def oeffne_inventar(self):
+        self.button.hide()
+        self.inventar.show()
+        self.button.show()
 
 
 
 class Team:
     def __init__(self, trainer: Trainer, kampf: Kampf, surface = pygame.Surface):
         self.surface = surface 
+        self.trainer = trainer
         self.team = trainer.team
         self.kampf = kampf
     def show(self):
+        self.offen = True
         self.surface.fill((255,255,255))
         self.surface.fill((255,255,255))
         self.surface.blit(pygame.image.load(background), (0,0))
+        self.buttons = []
         for i, item in enumerate(self.team):
             path = item.create_image()
             img = pygame.image.load(path)
             self.surface.blit(img, ((30+ (i % 3) * 200), (30 + (i//3)*300)))
-            button = Button(self.surface, (30+ (i % 3) * 200), (200 + (i//3)*300), 200, 30, text = "Select?", inactiveColour = (211, 211, 211), hoverColour = (150, 150, 150), onClick = lambda: self.kampf.monster_wechseln(self.kampf.trainer1, item))
+            button = Button(self.surface, (30+ (i % 3) * 200), (200 + (i//3)*300), 200, 30, text = "Select?", inactiveColour = (211, 211, 211), hoverColour = (150, 150, 150), onClick = lambda item=item: (self.kampf.monster_wechseln(self.trainer, item), setattr(self, "offen", False)))
+            self.buttons.append(button)
+        while self.offen:
+            events = pygame.event.get()
+            pygame_widgets.update(events)
+            pygame.display.update()
+            if any(event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE for event in events):
+                break
+        for btn in self.buttons:
+            btn.hide()
 
 class Button_Team:
-    def __init__(self, team: Team, surface = pygame.Surface):
+    def __init__(self, team: Team, posx, posy,surface = pygame.Surface):
         self.surface = surface
-        self.Button = Button(self.surface, 200, 700, 50, 80, text = "Team", inactiveColour = (211, 211, 211), hoverColour = (150, 150, 150), onClick = lambda: team.show())
-
+        self.team = team
+        self.posx = posx
+        self.posy = posy
+        self.button = Button(self.surface, self.posx, self.posy, 50, 80, text = "Team", inactiveColour = (211, 211, 211), hoverColour = (150, 150, 150), onClick = lambda: self.oeffne_team())
+    def oeffne_team(self):
+        self.button.hide()
+        self.team.show()
+        self.button.show()
 
 class Avatar:
     def __init__(self, trainer: Trainer, surface = pygame.Surface):

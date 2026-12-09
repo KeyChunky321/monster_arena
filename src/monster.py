@@ -9,7 +9,7 @@ from PIL import Image
 
 class Monster:
     
-    def __init__(self, name, element, level, max_lp):
+    def __init__(self, name, element, level, max_lp): #Initialisieren, attribute
         self.name = name.lower()
         self.__element = element.lower()
         self.__level = level 
@@ -18,16 +18,16 @@ class Monster:
         self.__attacken = []
     def __str__(self): #Unwichtig
         return self.name
-    def angreifen(self, attacke: Attacke, ziel: Monster): 
+    def angreifen(self, attacke: Attacke, ziel: Monster): #Attacke wird mit der funktion ausführen() des übergebenen Objektes vom Typ Attacke ausgeführt
         if self.ist_kampffaehig():
             attacke.ausfuehren(ziel)
 
         
-    def schaden_erhalten(self,schaden): 
+    def schaden_erhalten(self,schaden): #Schaden wird von aktuellen LP abgezogen
         self.aktuelle_lp = self.aktuelle_lp - schaden
         return True
     
-    def heilen(self,wert): 
+    def heilen(self,wert):  #Heilungs
         self.aktuelle_lp += wert
         if self.aktuelle_lp > self.max_lp:
             self.aktuelle_lp = self.max_lp
@@ -55,17 +55,20 @@ class Monster:
             header = {"Authorization": f"Bearer {auth_token}"}
             prompt = {"prompt": f"Create an image of the pokemon {self.name}"}
             response = requests.post(url, headers=header, json=prompt)
-            image = base64.b64decode(response.json()["result"]["image"])
-            output = remove(image)
+            try:
+                image = base64.b64decode(response.json()["result"]["image"])
+                output = remove(image)
 
-            with open(f"image/monster/{self.name}.png", "wb") as o:
-                o.write(output)
+                with open(f"image/monster/{self.name}.png", "wb") as o:
+                    o.write(output)
 
-            img = Image.open(f"image/monster/{self.name}.png")
-            w, h = img.size
-            new_w = 200
-            new_h = int(h * (new_w / w))
-            out = img.resize((new_w, new_h))
-            out.save(f"image/monster/{self.name}.png", "PNG")
-            return f"image/monster/{self.name}.png"
+                img = Image.open(f"image/monster/{self.name}.png")
+                w, h = img.size
+                new_w = 200
+                new_h = int(h * (new_w / w))
+                out = img.resize((new_w, new_h))
+                out.save(f"image/monster/{self.name}.png", "PNG")
+                return f"image/monster/{self.name}.png"
+            except KeyError:
+                print(response)
 

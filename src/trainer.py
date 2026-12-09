@@ -22,7 +22,10 @@ class Trainer:
             
     
     def monster_entfernen(self, monster: Monster):
-        self.team.remove(monster)
+        try:
+            self.team.remove(monster)
+        except ValueError:
+            pass
 
     
     def team_anzeigen(self):

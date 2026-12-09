@@ -32,7 +32,6 @@ class Kampf:
 
 
     def runde_spielen(self, runde):
-        self.beendet = self.gewinner_ermitteln() 
         print(f"Runde {runde + 1}" if not self.beendet else "Gewinner:") #Rundenanzahl ausgeben, sonst gewinner ausgeben
         
         if not self.beendet: # Wenn noch nicht beendet, führt sich diese Verzweigung aus
