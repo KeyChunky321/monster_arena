@@ -7,18 +7,18 @@ from PIL import Image
 
 class Attacke:
     
-    def __init__(self, name, schaden, element):
+    def __init__(self, name, schaden, element): #Initialisieren der Klasse, Attribut definieren
         self.__name = name.lower()
         self.__schaden = schaden
         self.__element = element.lower()
 
-    def get_schaden(self):
+    def get_schaden(self): #Getter Methode um den Schaden auszulesen
          return self.__schaden
-    def ausfuehren(self, ziel): #Es gab ansonsten einen Cirular Import und ich weiß nicht, wei man das sonst fixen kann
-        if ziel.schaden_erhalten(self.get_schaden()):
-            return True
+    def ausfuehren(self, ziel): #Ziel ist ein Objekt vom Typ Monster; dann führt der Code die Funktion schaden_erhalten() des Objektes aus
+        if ziel.schaden_erhalten(self.get_schaden()): 
+            return True #Synchrone Anweisung, erfordert eine Rückmeldung
 
-    def create_image(self) -> str:
+    def create_image(self) -> str: #Unwichtig für uns
             if os.path.exists(f"image/monster/{self.__name}.png"):
                 return f"image/monster/{self.__name}.png"
             else:

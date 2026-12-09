@@ -16,7 +16,7 @@ class Monster:
         self.max_lp = max_lp
         self.aktuelle_lp = max_lp
         self.__attacken = []
-    def __str__(self):
+    def __str__(self): #Unwichtig
         return self.name
     def angreifen(self, attacke: Attacke, ziel: Monster): 
         if self.ist_kampffaehig():

@@ -8,15 +8,15 @@ from PIL import Image
 
 class Item:
     
-    def __init__(self, name, beschreibung, heilwert):
+    def __init__(self, name, beschreibung, heilwert):  #Initialisieren der Klasse, Attribut definieren
         self.__name = name
-        self.__beschreibung = beschreibung
+        self.__beschreibung = beschreibung #Wird nie verwendet
         self.__heilwert = heilwert
         
-    def anwenden(self, monster: Monster):
+    def anwenden(self, monster: Monster): #Bekommt als Parameter ein Objekt des Typs Monster, führt dann die Funktion heilen() des Objektes aus
         monster.heilen(self.__heilwert)
 
-    def create_image(self) -> str:
+    def create_image(self) -> str: #Unwichtig für uns
         if os.path.exists(f"image/items/{self.__name}.png"):
             return f"image/items/{self.__name}.png"
         else:
